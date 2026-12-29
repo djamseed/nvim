@@ -39,8 +39,8 @@ require('mason-tool-installer').setup({
         'taplo',
         'yamlfmt',
 
-        -- Debug adapters (registered with nvim-dap in lua/plugins/debug.lua)
+        -- Debug adapters (registered with nvim-dap in lua/plugins/debug.lua).
+        -- netcoredbg comes from mise: mason's package has no working Apple Silicon build.
         'delve',
-        'netcoredbg',
     },
 })
