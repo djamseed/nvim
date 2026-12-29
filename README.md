@@ -68,17 +68,14 @@ on another (lualine on the colorscheme, for instance) must sort after it.
 | TODO highlighting | [todo-comments](https://github.com/folke/todo-comments.nvim) |
 | Org mode | [org.nvim](https://github.com/xheisenbugx/org.nvim) |
 
-Undotree, netrw replacement (snacks explorer), folding (`vim.treesitter.foldexpr()`), and the
-message/cmdline UI all come from Neovim itself — no plugin needed.
+Undotree, folding (`vim.treesitter.foldexpr()`) and the message/cmdline UI come from Neovim
+itself — no plugin needed.
 
 ### Language servers
 
 `bashls`, `buf_ls`, `gopls`, `jsonls`, `lua_ls`, `roslyn` (C#), `ruff` (Python), `rust_analyzer`,
 `terraform_ls`, `yamlls`, `zls` (Zig). Binaries are installed automatically by `mason-tool-installer`
 on startup.
-
-SQL has no language server — `sql-language-server` is unmaintained and crashes on current Node.
-SQL files get treesitter highlighting and `sqruff` on save.
 
 ### Formatters
 
