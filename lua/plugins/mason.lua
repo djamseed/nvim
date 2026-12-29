@@ -30,6 +30,8 @@ require('mason-tool-installer').setup({
 
         -- Formatters
         'csharpier',
+        'gofumpt',
+        'goimports',
         'prettierd',
         'shfmt',
         'sqruff',
