@@ -42,8 +42,5 @@ require('mason-tool-installer').setup({
         -- Debug adapters (registered with nvim-dap in lua/plugins/debug.lua)
         'delve',
         'netcoredbg',
-
-        -- Linters and diagnostics
-        'shellcheck',
     },
 })
