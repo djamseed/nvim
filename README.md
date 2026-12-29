@@ -74,8 +74,9 @@ message/cmdline UI all come from Neovim itself — no plugin needed.
 
 ### Language servers
 
-`bashls`, `buf_ls`, `gopls`, `jsonls`, `lua_ls`, `roslyn` (C#), `ruff` (Python), `terraform_ls`,
-`yamlls`, `zls` (Zig). Binaries are installed automatically by `mason-tool-installer` on startup.
+`bashls`, `buf_ls`, `gopls`, `jsonls`, `lua_ls`, `roslyn` (C#), `ruff` (Python), `rust_analyzer`,
+`terraform_ls`, `yamlls`, `zls` (Zig). Binaries are installed automatically by `mason-tool-installer`
+on startup.
 
 SQL has no language server — `sql-language-server` is unmaintained and crashes on current Node.
 SQL files get treesitter highlighting and `sql_formatter` on save.
@@ -83,8 +84,8 @@ SQL files get treesitter highlighting and `sql_formatter` on save.
 ### Formatters
 
 `csharpier` (C#), `goimports` + `gofumpt` (Go), `prettier` (JSON, Markdown, YAML), `stylua` (Lua),
-`ruff` (Python), `shfmt` (shell), `sql_formatter` (SQL), `zigfmt` (Zig).
-Everything else falls back to the LSP.
+`ruff` (Python), `rustfmt` (Rust, from the rustup toolchain), `shfmt` (shell), `sql_formatter` (SQL),
+`zigfmt` (Zig). Everything else falls back to the LSP.
 
 ## Keymaps
 
