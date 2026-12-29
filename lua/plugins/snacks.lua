@@ -38,6 +38,8 @@ require('snacks').setup({
     quickfile = { enabled = true },
     scope = { enabled = true },
     statuscolumn = { enabled = true },
+    -- Highlight LSP references of the word under the cursor
+    words = { enabled = true },
 })
 
 Snacks.toggle.indent():map('<leader>ti')

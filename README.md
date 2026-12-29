@@ -12,8 +12,7 @@ dependency — plugins are managed by Neovim's built-in [`vim.pack`](https://neo
 - A true-color terminal — [Ghostty](https://ghostty.org), [kitty](https://sw.kovidgoyal.net/kitty),
   [WezTerm](https://wezfurlong.org/wezterm), or [Alacritty](https://alacritty.org)
   ([full list](https://github.com/termstandard/colors#terminal-emulators))
-- A [Nerd Font](https://www.nerdfonts.com) for glyphs — set `vim.g.nerd_fonts = false` in
-  `lua/core/init.lua` to fall back to text
+- A [Nerd Font](https://www.nerdfonts.com) for glyphs
 - [`fd`](https://github.com/sharkdp/fd) and [`rg`](https://github.com/BurntSushi/ripgrep) for the picker
 - `git`, plus `cc`/`gcc` for compiling treesitter parsers
 - Optional: `cargo` (builds blink.cmp's Rust fuzzy matcher), `go`, `dotnet`, `node`, `tmux`

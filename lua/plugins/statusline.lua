@@ -6,10 +6,7 @@ vim.pack.add({ 'https://github.com/nvim-lualine/lualine.nvim' })
 
 local mode = {
     'mode',
-    fmt = function(str)
-        -- return ' ' .. str:sub(1, 1) -- displays only the first character of the mode
-        return ' ' .. str
-    end,
+    fmt = function(str) return ' ' .. str end,
 }
 
 local filename = {
@@ -26,8 +23,8 @@ local diagnostics = {
     colored = false,
     cond = hide_in_width,
     sections = { 'error', 'warn' },
-    sources = { 'nvim_diagnostic', 'nvim_lsp' },
-    symbols = { error = ' ', warn = ' ', info = ' ', hint = ' ' },
+    sources = { 'nvim_diagnostic' },
+    symbols = { error = ' ', warn = ' ' },
     update_in_insert = false,
 }
 

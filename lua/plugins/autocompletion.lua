@@ -6,13 +6,9 @@ vim.pack.add({
     { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range('1.*') },
 })
 
-vim.cmd('packadd friendly-snippets')
-vim.cmd('packadd blink.cmp')
-
 require('blink.cmp').setup({
     appearance = {
         nerd_font_variant = 'normal',
-        use_nvim_cmp_as_default = false,
     },
     completion = {
         accept = {
