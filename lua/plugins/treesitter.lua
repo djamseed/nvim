@@ -30,6 +30,7 @@ local parsers = {
     'rust',
     'sql',
     'templ',
+    'terraform',
     'toml',
     'typescript',
     'typst',

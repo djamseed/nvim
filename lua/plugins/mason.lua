@@ -23,6 +23,7 @@ require('mason-tool-installer').setup({
         'lua-language-server',
         'roslyn',
         'ruff',
+        'terraform-ls',
         'yaml-language-server',
         'zls',
 

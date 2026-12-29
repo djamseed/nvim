@@ -84,6 +84,7 @@ vim.lsp.enable({
     'jsonls',
     'lua_ls',
     'ruff',
+    'terraform_ls',
     'yamlls',
     'zls',
 })
