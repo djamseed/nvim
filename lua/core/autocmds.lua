@@ -76,15 +76,9 @@ autocmd('InsertEnter', {
 })
 
 -- Close some filetypes with <q>
-vim.api.nvim_create_autocmd('FileType', {
+autocmd('FileType', {
     group = group,
-    pattern = {
-        'help',
-        'lspinfo',
-        'notify',
-        'qf',
-        'checkhealth',
-    },
+    pattern = { 'checkhealth', 'help', 'qf' },
     callback = function(evt)
         vim.bo[evt.buf].buflisted = false
         vim.keymap.set('n', 'q', '<cmd>close<CR>', { buffer = evt.buf, silent = true })

@@ -5,7 +5,16 @@ vim.loader.enable()
 local ok, ui2 = pcall(require, 'vim._core.ui2')
 
 if ok then
-    ui2.enable({ enable = true, })
+    ui2.enable({
+        enable = true,
+        msg = {
+            targets = 'cmd',
+            dialog = { height = 0.5 },
+            msg = { height = 0.5 },
+            pager = { height = 1 },
+        },
+    })
+    vim.opt.messagesopt:append('timeout:4500')
 end
 
 require('core')

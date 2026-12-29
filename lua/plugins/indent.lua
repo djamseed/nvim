@@ -10,7 +10,7 @@ require('guess-indent').setup({
     -- gofmt is always tabs. Everything else (cs, lua, sh, zig) has a per-project style worth
     -- matching -- and shfmt derives its own indent from 'shiftwidth', so it follows whatever
     -- is detected.
-    filetype_exclude = { 'go', 'netrw', 'tutor' },
+    filetype_exclude = { 'go', 'tutor' },
 })
 
 vim.api.nvim_create_autocmd('FileType', {

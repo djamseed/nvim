@@ -23,6 +23,8 @@ require('mason-tool-installer').setup({
         'lua-language-server',
         'roslyn',
         'ruff',
+        'rust-analyzer',
+        'terraform-ls',
         'yaml-language-server',
         'zls',
 
@@ -30,16 +32,15 @@ require('mason-tool-installer').setup({
         'csharpier',
         'gofumpt',
         'goimports',
-        'prettier',
+        'prettierd',
         'shfmt',
-        'sql-formatter',
+        'sqruff',
         'stylua',
+        'taplo',
+        'yamlfmt',
 
-        -- Debug adapters (registered with nvim-dap in lua/plugins/debug.lua)
+        -- Debug adapters (registered with nvim-dap in lua/plugins/debug.lua).
+        -- netcoredbg comes from mise: mason's package has no working Apple Silicon build.
         'delve',
-        'netcoredbg',
-
-        -- Linters and diagnostics
-        'shellcheck',
     },
 })

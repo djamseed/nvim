@@ -46,17 +46,23 @@ local function configure()
     dap.listeners.before.event_terminated['dapui_config'] = dapui.close
     dap.listeners.before.event_exited['dapui_config'] = dapui.close
 
+    -- Resolve adapters from PATH (mason prepends its bin), falling back to the bare name
+    local function exe(name)
+        local path = vim.fn.exepath(name)
+        return path ~= '' and path or name
+    end
+
     -- .NET debugger setup (using nvim-dap-cs)
     require('dap-cs').setup({
         netcoredbg = {
-            path = vim.fn.expand('~/.local/share/nvim/mason/packages/netcoredbg/libexec/netcoredbg/netcoredbg'),
+            path = exe('netcoredbg'),
         },
     })
 
     -- Go debugger setup
     require('dap-go').setup({
         delve = {
-            path = vim.fn.expand('~/.local/share/nvim/mason/bin/dlv'),
+            path = exe('dlv'),
         },
     })
 end

@@ -7,39 +7,44 @@ dependency — plugins are managed by Neovim's built-in [`vim.pack`](https://neo
 
 ## Requirements
 
-- **Neovim 0.12+** (uses `vim.pack`, `vim.lsp.enable`, and the `lsp/` config directory)
+- **Neovim 0.12+** (uses `vim.pack`, `vim.lsp.enable`, the `lsp/` config directory, `:restart`,
+  and the bundled `nvim.undotree`)
 - A true-color terminal — [Ghostty](https://ghostty.org), [kitty](https://sw.kovidgoyal.net/kitty),
   [WezTerm](https://wezfurlong.org/wezterm), or [Alacritty](https://alacritty.org)
   ([full list](https://github.com/termstandard/colors#terminal-emulators))
 - A [Nerd Font](https://www.nerdfonts.com) for glyphs
 - [`fd`](https://github.com/sharkdp/fd) and [`rg`](https://github.com/BurntSushi/ripgrep) for the picker
 - `git`, plus `cc`/`gcc` for compiling treesitter parsers
-- Optional: `cargo` (builds blink.cmp's Rust fuzzy matcher), `go`, `dotnet`, `node`
+- Optional: `cargo` (builds blink.cmp's Rust fuzzy matcher), `go`, `dotnet`, `node`, `tmux`
 
 ## Install
+
+My [dotfiles](https://github.com/djamseed/dotfiles) clone this repo into `~/.config/nvim` via
+chezmoi. To use it standalone:
 
 ```sh
 git clone https://github.com/djamseed/nvim.git ~/.config/nvim
 nvim
 ```
 
-On first launch `vim.pack` clones every plugin, mason installs the language servers and
-formatters, and treesitter compiles its parsers. Restart once when it settles.
+On first launch `vim.pack` clones every plugin, mason installs the language servers, formatters and
+debug adapters, and treesitter compiles its parsers. Restart once when it settles.
 
 ## Layout
 
 ```
-init.lua              entry point
+init.lua              entry point; vim.loader and the experimental message/cmdline UI
 lua/core/             options, keymaps, autocmds, LSP + diagnostics
 lua/plugins/          one file per plugin; loaded alphabetically by lua/plugins/init.lua
 lsp/                  per-server configs, picked up by vim.lsp.enable()
 after/ftplugin/       per-filetype overrides
+nvim-pack-lock.json   plugin revisions written by vim.pack (gitignored)
 ```
 
-Adding a plugin is a new file in `lua/plugins/` that calls `vim.pack.add(...)`; adding a
-language server is a new file in `lsp/` plus its name in the `vim.lsp.enable` list in
-`lua/core/lsp.lua`. Files load in alphabetical order, so a module that depends on another
-(lualine on the colorscheme, for instance) must sort after it.
+Adding a plugin is a new file in `lua/plugins/` that calls `vim.pack.add(...)`; adding a language
+server is a new file in `lsp/` plus its name in the `vim.lsp.enable` list in `lua/core/lsp.lua`, and
+its mason package in `lua/plugins/mason.lua`. Files load in sorted order, so a module that depends
+on another (lualine on the colorscheme, for instance) must sort after it.
 
 ## What's in it
 
@@ -63,13 +68,26 @@ language server is a new file in `lsp/` plus its name in the `vim.lsp.enable` li
 | TODO highlighting | [todo-comments](https://github.com/folke/todo-comments.nvim) |
 | Org mode | [org.nvim](https://github.com/xheisenbugx/org.nvim) |
 
-Undotree, netrw replacement (snacks explorer), and the message/cmdline UI all come from
-Neovim itself — no plugin needed.
+Undotree, netrw replacement (snacks explorer), folding (`vim.treesitter.foldexpr()`), and the
+message/cmdline UI all come from Neovim itself — no plugin needed.
 
 ### Language servers
 
-`bashls`, `buf_ls`, `gopls`, `jsonls`, `lua_ls`, `roslyn` (C#), `ruff` (Python), `yamlls`, `zls`.
-Binaries are installed automatically by `mason-tool-installer` on startup.
+`bashls`, `buf_ls`, `gopls`, `jsonls`, `lua_ls`, `roslyn` (C#), `ruff` (Python), `rust_analyzer`,
+`terraform_ls`, `yamlls`, `zls` (Zig). Binaries are installed automatically by `mason-tool-installer`
+on startup.
+
+SQL has no language server — `sql-language-server` is unmaintained and crashes on current Node.
+SQL files get treesitter highlighting and `sqruff` on save.
+
+### Formatters
+
+`csharpier` (C#), `goimports` + `gofumpt` (Go), `prettierd` (JSON, Markdown), `ruff` (Python),
+`rustfmt` (Rust, from the rustup toolchain), `shfmt` (shell), `sqruff` (SQL), `stylua` (Lua),
+`taplo` (TOML), `yamlfmt` (YAML), `zigfmt` (Zig). Everything else falls back to the LSP.
+
+Outside a project with its own `.sqruff`, sqruff uses `sqruff.cfg` (layout rules only), so saving
+reformats SQL without rewriting it.
 
 ## Keymaps
 
@@ -117,9 +135,9 @@ The whole DAP stack is lazy — nothing is configured until you press one of the
 ### Org (`<leader>o`)
 
 `oa` agenda, `oc` capture, `os`/`od` schedule/deadline, `omf` find a roam note, `omdt` today's
-daily note. Files live in `~/org` (new tasks and notes in `inbox/`, daily notes in `journal/`, processed
-notes in `notes/`); `g?` in
-any org or agenda buffer lists its keymaps. Full list: [docs/org-keymaps.md](docs/org-keymaps.md).
+daily note. Files live in `~/org` (new tasks and notes in `inbox/`, daily notes in `journal/`,
+processed notes in `notes/`); `g?` in any org or agenda buffer lists its keymaps. Full list:
+[docs/org-keymaps.md](docs/org-keymaps.md).
 
 ### Toggles & misc
 
@@ -138,6 +156,11 @@ any org or agenda buffer lists its keymaps. Full list: [docs/org-keymaps.md](doc
   Use `"ad` or a cut-then-`p` workflow if you need the text back.
 - `mini.surround` owns the `s` prefix in normal and visual mode. Ex commands are
   unaffected (`:%s/old/new/g` still works); only normal-mode `s` (≡ `cl`) is shadowed.
+- In the picker, `<Esc>` leaves the prompt for normal mode and `<C-c>` closes it. From
+  normal mode `<Esc>` closes too.
+- Indentation comes from `guess-indent` for files whose style it can read, falling back to
+  the `after/ftplugin/` defaults for new or unindented files. `go` is excluded, since gofmt
+  is always tabs.
 - Formatting on save is synchronous with a 500 ms budget, falling back to the LSP
   when no formatter is configured for the filetype.
 
@@ -146,6 +169,7 @@ any org or agenda buffer lists its keymaps. Full list: [docs/org-keymaps.md](doc
 | Command | Purpose |
 | --- | --- |
 | `:lua vim.pack.update()` | Update plugins |
+| `:lua vim.pack.get()` | List installed plugins and revisions |
 | `:Mason` | Manage LSP servers, formatters, debug adapters |
 | `:TSUpdate` | Update treesitter parsers |
 | `:checkhealth` | Diagnose problems |

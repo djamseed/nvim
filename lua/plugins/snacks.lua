@@ -22,6 +22,11 @@ require('snacks').setup({
         enabled = true,
         prompt = '❯ ',
         layout = { cycle = false },
+        sources = {
+            explorer = { hidden = true, exclude = { '.git' } },
+            files = { hidden = true },
+            grep = { hidden = true },
+        },
         win = {
             input = {
                 keys = {
@@ -29,16 +34,17 @@ require('snacks').setup({
                 },
             },
         },
-        sources = {
-            explorer = { hidden = true, exclude = { '.git' } },
-            files = { hidden = true },
-            grep = { hidden = true },
-        },
     },
     quickfile = { enabled = true },
     scope = { enabled = true },
     statuscolumn = { enabled = true },
+    -- Highlight LSP references of the word under the cursor
+    words = { enabled = true },
 })
+
+Snacks.toggle.indent():map('<leader>ti')
+Snacks.toggle.option('wrap', { name = 'Wrap' }):map('<leader>tw')
+Snacks.toggle.inlay_hints():map('<leader>th')
 
 -- Oxocarbon renders `NonText` at #393939, which is barely a shade off the #161616
 -- background, so the names of hidden and ignored files were unreadable. Dim them
@@ -47,10 +53,6 @@ Snacks.util.set_hl({
     PathHidden = { fg = '#8d8d8d' },
     PathIgnored = { fg = '#525252' },
 }, { prefix = 'SnacksPicker' })
-
-Snacks.toggle.indent():map('<leader>ti')
-Snacks.toggle.option('wrap', { name = 'Wrap' }):map('<leader>tw')
-Snacks.toggle.inlay_hints():map('<leader>th')
 
 local map = function(keys, func, desc) vim.keymap.set('n', keys, func, { desc = desc, silent = true, noremap = true }) end
 

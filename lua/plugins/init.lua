@@ -26,19 +26,6 @@ for _, module in ipairs(modules) do
     require('plugins.' .. module)
 end
 
-local function run_build(name, cmd, cwd)
-    local result = vim.system(cmd, { cwd = cwd }):wait()
-    if result.code ~= 0 then
-        local stderr = result.stderr or ''
-        local stdout = result.stdout or ''
-        local output = stderr ~= '' and stderr or stdout
-        if output == '' then
-            output = 'No output from build command.'
-        end
-        vim.notify(('Build failed for %s:\n%s'):format(name, output), vim.log.levels.ERROR)
-    end
-end
-
 -- Autocommands that run after a plugin is installed or updated
 vim.api.nvim_create_autocmd('PackChanged', {
     group = vim.api.nvim_create_augroup('pack-changed', { clear = true }),
@@ -55,13 +42,6 @@ vim.api.nvim_create_autocmd('PackChanged', {
                 vim.cmd.packadd('nvim-treesitter')
             end
             vim.cmd('TSUpdate')
-            return
-        end
-
-        -- Build Rust fuzzy matching binary for blink.cmp
-        if name == 'blink.cmp' and vim.fn.executable('cargo') == 1 then
-            run_build(name, { 'cargo', 'build', '--release' }, event.data.path)
-            return
         end
     end,
 })
