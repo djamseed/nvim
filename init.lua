@@ -9,12 +9,12 @@ if ok then
         enable = true,
         msg = {
             targets = 'cmd',
-            cmd = { height = 0.5 },
             dialog = { height = 0.5 },
-            msg = { height = 0.5, timeout = 4500 },
+            msg = { height = 0.5 },
             pager = { height = 1 },
         },
     })
+    vim.opt.messagesopt:append('timeout:4500')
 end
 
 require('core')
