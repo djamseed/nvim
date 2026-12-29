@@ -79,13 +79,17 @@ message/cmdline UI all come from Neovim itself — no plugin needed.
 on startup.
 
 SQL has no language server — `sql-language-server` is unmaintained and crashes on current Node.
-SQL files get treesitter highlighting and `sql_formatter` on save.
+SQL files get treesitter highlighting and `sqruff` on save.
 
 ### Formatters
 
-`csharpier` (C#), `goimports` + `gofumpt` (Go), `prettier` (JSON, Markdown, YAML), `stylua` (Lua),
-`ruff` (Python), `rustfmt` (Rust, from the rustup toolchain), `shfmt` (shell), `sql_formatter` (SQL),
+`csharpier` (C#), `prettierd` (JSON, Markdown), `ruff` (Python), `rustfmt` (Rust, from the rustup
+toolchain), `shfmt` (shell), `sqruff` (SQL), `stylua` (Lua), `taplo` (TOML), `yamlfmt` (YAML),
 `zigfmt` (Zig). Everything else falls back to the LSP.
+
+Go is formatted by gopls: its organize-imports action runs first (adds missing imports, drops unused
+ones), then gopls formats with gofumpt. Outside a project with its own `.sqruff`, sqruff uses
+`sqruff.cfg` (layout rules only), so saving reformats SQL without rewriting it.
 
 ## Keymaps
 

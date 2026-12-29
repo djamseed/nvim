@@ -30,12 +30,12 @@ require('mason-tool-installer').setup({
 
         -- Formatters
         'csharpier',
-        'gofumpt',
-        'goimports',
-        'prettier',
+        'prettierd',
         'shfmt',
-        'sql-formatter',
+        'sqruff',
         'stylua',
+        'taplo',
+        'yamlfmt',
 
         -- Debug adapters (registered with nvim-dap in lua/plugins/debug.lua)
         'delve',
