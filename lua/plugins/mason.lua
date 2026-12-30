@@ -24,7 +24,6 @@ require('mason-tool-installer').setup({
         'roslyn',
         'ruff',
         'rust-analyzer',
-        'terraform-ls',
         'yaml-language-server',
         'zls',
 

@@ -54,7 +54,6 @@ vim.lsp.enable({
     'lua_ls',
     'ruff',
     'rust_analyzer',
-    'terraform_ls',
     'yamlls',
     'zls',
 })

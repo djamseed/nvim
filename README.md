@@ -73,8 +73,7 @@ itself — no plugin needed.
 ### Language servers
 
 `bashls`, `buf_ls`, `gopls`, `jsonls`, `lua_ls`, `roslyn` (C#), `ruff` (Python), `rust_analyzer`,
-`terraform_ls`, `yamlls`, `zls` (Zig). Binaries are installed automatically by `mason-tool-installer`
-on startup.
+`yamlls`, `zls` (Zig). Binaries are installed automatically by `mason-tool-installer` on startup.
 
 ### Formatters
 
