@@ -56,16 +56,15 @@ on another (lualine on the colorscheme, for instance) must sort after it.
 | Statusline | [lualine](https://github.com/nvim-lualine/lualine.nvim) |
 | Completion & snippets | [blink.cmp](https://github.com/Saghen/blink.cmp) + [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) |
 | Syntax & folds | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (+ [context](https://github.com/nvim-treesitter/nvim-treesitter-context), [textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects)) |
-| Textobjects, pairs, surround, icons | [mini.ai / mini.pairs / mini.surround / mini.icons](https://github.com/nvim-mini) |
+| Textobjects, pairs, surround, icons, TODO highlighting | [mini.ai / mini.pairs / mini.surround / mini.icons / mini.hipatterns](https://github.com/nvim-mini) |
 | LSP | native `vim.lsp` + [mason](https://github.com/mason-org/mason.nvim) + [roslyn.nvim](https://github.com/seblyng/roslyn.nvim) |
 | Formatting | [conform](https://github.com/stevearc/conform.nvim) |
-| Debugging | [nvim-dap](https://github.com/mfussenegger/nvim-dap) + [dap-ui](https://github.com/rcarriga/nvim-dap-ui), [dap-go](https://github.com/leoluz/nvim-dap-go), [dap-cs](https://github.com/NicholasMata/nvim-dap-cs) |
+| Debugging | [nvim-dap](https://github.com/mfussenegger/nvim-dap) + [dap-view](https://github.com/igorlfs/nvim-dap-view), [dap-go](https://github.com/leoluz/nvim-dap-go), [dap-cs](https://github.com/NicholasMata/nvim-dap-cs) |
 | Git | [gitsigns](https://github.com/lewis6991/gitsigns.nvim) |
 | Quickfix | [nvim-bqf](https://github.com/kevinhwang91/nvim-bqf) |
 | Keybind hints | [which-key](https://github.com/folke/which-key.nvim) |
 | tmux navigation | [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) |
 | Indent detection | [guess-indent](https://github.com/NMAC427/guess-indent.nvim) |
-| TODO highlighting | [todo-comments](https://github.com/folke/todo-comments.nvim) |
 | Org mode | [org.nvim](https://github.com/xheisenbugx/org.nvim) |
 
 Undotree, folding (`vim.treesitter.foldexpr()`) and the message/cmdline UI come from Neovim
@@ -115,7 +114,7 @@ Leader is `<Space>`. `which-key` shows the rest — this is just the map of the 
 
 ### Git (`<leader>g`)
 
-`gs`/`gS` stage hunk/buffer, `gr`/`gR` reset hunk/buffer, `gu` undo stage,
+`gs`/`gS` stage hunk/buffer (`gs` on a staged hunk unstages it), `gr`/`gR` reset hunk/buffer,
 `gp`/`gP` preview hunk (float/inline), `gb` blame line, `gd` diff against index.
 
 ### Debug
@@ -124,7 +123,7 @@ Leader is `<Space>`. `which-key` shows the rest — this is just the map of the 
 | --- | --- |
 | `<F5>` | Start / continue |
 | `<F7>` / `<F8>` / `<S-F8>` | Step into / over / out |
-| `<F9>` | Toggle DAP UI |
+| `<F9>` | Toggle dap-view |
 | `<leader>bb` / `<leader>bc` / `<leader>B` | Toggle / clear / conditional breakpoint |
 
 The whole DAP stack is lazy — nothing is configured until you press one of these.
