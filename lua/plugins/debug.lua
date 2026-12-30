@@ -1,14 +1,14 @@
 -- Debug Adapter Protocol client implementation for Neovim
 -- https://github.com/mfussenegger/nvim-dap
+-- https://github.com/igorlfs/nvim-dap-view
 
+-- Installed now but loaded on the first debug keypress
 vim.pack.add({
     { src = 'https://github.com/mfussenegger/nvim-dap' },
-    { src = 'https://github.com/rcarriga/nvim-dap-ui' },
-    { src = 'https://github.com/nvim-neotest/nvim-nio' },
-    { src = 'https://github.com/theHamsta/nvim-dap-virtual-text' },
+    { src = 'https://github.com/igorlfs/nvim-dap-view' },
     { src = 'https://github.com/leoluz/nvim-dap-go' },
     { src = 'https://github.com/NicholasMata/nvim-dap-cs' },
-})
+}, { load = false })
 
 local configured = false
 
@@ -18,33 +18,17 @@ local function configure()
     end
     configured = true
 
-    local dap = require('dap')
-    local dapui = require('dapui')
+    for _, plugin in ipairs({ 'nvim-dap', 'nvim-dap-view', 'nvim-dap-go', 'nvim-dap-cs' }) do
+        vim.cmd.packadd(plugin)
+    end
 
-    require('nvim-dap-virtual-text').setup({})
-
-    dapui.setup({
-        icons = { expanded = '▾', collapsed = '▸', current_frame = '*' },
-        controls = {
-            icons = {
-                pause = '⏸',
-                play = '▶',
-                step_into = '⏎',
-                step_over = '⏭',
-                step_out = '⏮',
-                step_back = 'b',
-                run_last = '▶▶',
-                terminate = '⏹',
-                disconnect = '⏏',
-            },
-        },
+    -- Opens when a session starts and closes when it ends
+    require('dap-view').setup({
+        auto_toggle = true,
+        virtual_text = { enabled = true },
     })
 
     vim.fn.sign_define('DapBreakpoint', { text = '🔴', texthl = 'DapBreakpoint', linehl = 'DapBreakpoint', numhl = 'DapBreakpoint' })
-
-    dap.listeners.after.event_initialized['dapui_config'] = dapui.open
-    dap.listeners.before.event_terminated['dapui_config'] = dapui.close
-    dap.listeners.before.event_exited['dapui_config'] = dapui.close
 
     -- Resolve adapters from PATH (mason prepends its bin), falling back to the bare name
     local function exe(name)
@@ -79,7 +63,7 @@ map('<F5>', function() vim.cmd.DapContinue() end, 'Debug: Start/Continue')
 map('<F7>', function() vim.cmd.DapStepInto() end, 'Debug: Step Into')
 map('<F8>', function() vim.cmd.DapStepOver() end, 'Debug: Step Over')
 map('<S-F8>', function() vim.cmd.DapStepOut() end, 'Debug: Step Out')
-map('<F9>', function() require('dapui').toggle() end, 'Debug: See last session result')
+map('<F9>', function() vim.cmd.DapViewToggle() end, 'Debug: See last session result')
 map('<leader>bb', function() vim.cmd.DapToggleBreakpoint() end, 'Debug: Toggle Breakpoint')
 map('<leader>bc', function() vim.cmd.DapClearBreakpoints() end, 'Debug: Clear all Breakpoints')
 map(
