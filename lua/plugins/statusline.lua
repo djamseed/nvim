@@ -35,8 +35,6 @@ local diff = {
     symbols = { added = ' ', modified = ' ', removed = ' ' },
 }
 
-local async_progress = function() return vim.ui.progress_status() or '' end
-
 -- Running org clock and timer, empty otherwise
 local org_clock = function() return require('org').statusline() end
 
@@ -60,7 +58,6 @@ require('lualine').setup({
             filename,
             'filesize',
             'lsp_status',
-            async_progress,
         },
         lualine_x = {
             org_clock,
