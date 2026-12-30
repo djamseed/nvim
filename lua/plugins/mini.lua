@@ -3,6 +3,7 @@
 
 vim.pack.add({
     { src = 'https://github.com/nvim-mini/mini.ai' },
+    { src = 'https://github.com/nvim-mini/mini.hipatterns' },
     { src = 'https://github.com/nvim-mini/mini.icons' },
     { src = 'https://github.com/nvim-mini/mini.pairs' },
     { src = 'https://github.com/nvim-mini/mini.surround' },
@@ -18,6 +19,32 @@ ai.setup({
     },
     n_lines = 500,
 })
+
+-- Highlight TODO-style keywords in comments
+local function keywords(words, group)
+    local patterns = {}
+    for _, word in ipairs(words) do
+        table.insert(patterns, '%f[%w]()' .. word .. '()%f[%W]')
+    end
+    return { pattern = patterns, group = group }
+end
+
+require('mini.hipatterns').setup({
+    highlighters = {
+        fixme = keywords({ 'FIXME', 'FIX', 'BUG' }, 'MiniHipatternsFixme'),
+        hack = keywords({ 'HACK', 'WARN', 'XXX' }, 'MiniHipatternsHack'),
+        todo = keywords({ 'TODO' }, 'MiniHipatternsTodo'),
+        note = keywords({ 'NOTE', 'PERF' }, 'MiniHipatternsNote'),
+    },
+})
+
+-- List them across the project
+vim.keymap.set(
+    'n',
+    '<leader>ft',
+    function() Snacks.picker.grep({ search = [[\b(FIXME|FIX|BUG|HACK|WARN|XXX|TODO|NOTE|PERF)\b]] }) end,
+    { desc = 'List todos', silent = true }
+)
 
 require('mini.icons').setup()
 MiniIcons.mock_nvim_web_devicons()
