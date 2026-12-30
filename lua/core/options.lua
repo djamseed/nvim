@@ -32,9 +32,8 @@ vim.opt.isfname:append('@-@')
 vim.opt.iskeyword:append('-')
 vim.opt.splitbelow = true
 vim.opt.splitright = true
-vim.opt.synmaxcol = 180
 vim.opt.timeoutlen = 300
-vim.opt.updatetime = 100
+vim.opt.updatetime = 250
 
 -- Folding
 vim.opt.foldlevel = 99
